@@ -1,0 +1,6 @@
+# Reconstructed from the metrics shown in figure 8.
+autoscaling:
+  enabled: true
+  minReplicas: 2
+  maxReplicas: 3
+  targetCPUAverageValue: "300m"

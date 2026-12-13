@@ -1,0 +1,53 @@
+time="2026-12-11T10:17:18Z" level=info msg="Stage step1_rps30 started at 2026-12-11T10:17:18.966Z" source=console
+time="2026-12-11T10:18:13Z" level=info msg="Stage step2_rps150 started at 2026-12-11T10:18:13.967Z" source=console
+time="2026-12-11T10:19:08Z" level=info msg="Stage step3_rps225 started at 2026-12-11T10:19:08.966Z" source=console
+time="2026-12-11T10:20:03Z" level=info msg="Stage step4_rps300 started at 2026-12-11T10:20:03.967Z" source=console
+{
+  "stages": [
+    {
+      "stage": "step1_rps30",
+      "target_rps": 30,
+      "window_seconds": 50,
+      "requests": 1501,
+      "observed_rps": 30.02,
+      "redeemed": 1501,
+      "already_redeemed": 0,
+      "failed_pct": 0,
+      "p95_ms": 34.060896
+    },
+    {
+      "stage": "step2_rps150",
+      "target_rps": 150,
+      "window_seconds": 50,
+      "requests": 7501,
+      "observed_rps": 150.02,
+      "redeemed": 7501,
+      "already_redeemed": 0,
+      "failed_pct": 0,
+      "p95_ms": 31.123673
+    },
+    {
+      "stage": "step3_rps225",
+      "target_rps": 225,
+      "window_seconds": 50,
+      "requests": 11251,
+      "observed_rps": 225.02,
+      "redeemed": 11251,
+      "already_redeemed": 0,
+      "failed_pct": 0,
+      "p95_ms": 33.456936
+    },
+    {
+      "stage": "step4_rps300",
+      "target_rps": 300,
+      "window_seconds": 50,
+      "requests": 15001,
+      "observed_rps": 300.02,
+      "redeemed": 15001,
+      "already_redeemed": 0,
+      "failed_pct": 0,
+      "p95_ms": 35.220639
+    }
+  ],
+  "dropped_iterations": 0
+}

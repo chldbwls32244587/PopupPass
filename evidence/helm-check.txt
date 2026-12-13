@@ -1,0 +1,7 @@
+==> Linting /tmp/tmp.ejRoHielov/popup-qr
+[INFO] Chart.yaml: icon is recommended
+
+1 chart(s) linted, 0 chart(s) failed
+Helm 렌더링: PASS
+IMAGE                                                        READY
+docker.io/choiyujin20130613/popup-qr:0.1.4-dbpool-os-patch   2

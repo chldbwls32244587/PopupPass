@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: popup-qr-config
+data:
+  DB_HOST: {{ required "databaseHost is required" .Values.databaseHost | quote }}
+  DEMO_VOUCHERS_ENABLED: {{ ternary "1" "0" .Values.demoVouchersEnabled | quote }}

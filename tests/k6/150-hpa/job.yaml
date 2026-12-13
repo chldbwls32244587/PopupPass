@@ -1,0 +1,51 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  creationTimestamp: null
+  generateName: popup-k6-load-
+  namespace: default
+spec:
+  activeDeadlineSeconds: 300
+  backoffLimit: 0
+  template:
+    metadata:
+      creationTimestamp: null
+    spec:
+      automountServiceAccountToken: false
+      containers:
+      - args:
+        - run
+        - --quiet
+        - /scripts/redeem.js
+        env:
+        - name: STAFF_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              key: STAFF_PASSWORD
+              name: popup-credentials
+        - name: RATES
+          value: "150"
+        - name: STAGE_SECONDS
+          value: "90"
+        - name: VOUCHER_PREFIX
+          value: fault
+        - name: FIRST_CODE
+          value: "1"
+        image: grafana/k6:1.0.0
+        name: k6
+        resources:
+          limits:
+            memory: 256Mi
+          requests:
+            cpu: 100m
+            memory: 128Mi
+        volumeMounts:
+        - mountPath: /scripts
+          name: script
+          readOnly: true
+      restartPolicy: Never
+      volumes:
+      - configMap:
+          name: popup-k6-load-script
+        name: script
+status: {}

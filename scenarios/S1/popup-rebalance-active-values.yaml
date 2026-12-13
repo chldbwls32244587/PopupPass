@@ -1,0 +1,23 @@
+fullnameOverride: popup-rebalance
+kind: CronJob
+schedule: "*/2 * * * *"
+suspend: false
+deschedulerPolicy:
+  nodeSelector: "!node-role.kubernetes.io/control-plane"
+  maxNoOfPodsToEvictPerNamespace: 1
+  profiles:
+    - name: popup-qr
+      pluginConfig:
+        - name: DefaultEvictor
+          args:
+            nodeFit: true
+        - name: RemovePodsViolatingTopologySpreadConstraint
+          args:
+            namespaces:
+              include: ["default"]
+            labelSelector:
+              matchLabels:
+                app: popup-qr
+      plugins:
+        balance:
+          enabled: ["RemovePodsViolatingTopologySpreadConstraint"]

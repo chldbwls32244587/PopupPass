@@ -1,0 +1,51 @@
+name: popup-compose
+
+services:
+  app:
+    build: ./app
+    ports:
+      - "127.0.0.1:18081:8000"
+    environment:
+      DB_HOST: db
+      DB_PASSWORD: ${DB_PASSWORD:?테스트용 DB 비밀번호를 설정해 주세요}
+      STAFF_PASSWORD: ${STAFF_PASSWORD:?테스트용 직원 비밀번호를 설정해 주세요}
+      PUBLIC_EVENT_DB: "1"
+      DEMO_VOUCHERS_ENABLED: "1"
+      REDIS_URL: redis://redis:6379/0
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/healthz', timeout=4).close()"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+  db:
+    image: postgres:16-bookworm
+    environment:
+      POSTGRES_USER: popup
+      POSTGRES_DB: popup
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?테스트용 DB 비밀번호를 설정해 주세요}
+    volumes:
+      - db-data:/var/lib/postgresql/data
+      - ./init.sql:/docker-entrypoint-initdb.d/01-popup.sql:ro
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "popup", "-d", "popup"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+  redis:
+    image: redis:7.4-alpine
+    command: ["redis-server", "--maxmemory", "32mb", "--maxmemory-policy", "allkeys-lru"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+volumes:
+  db-data:

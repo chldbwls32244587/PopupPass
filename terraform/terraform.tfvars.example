@@ -1,0 +1,8 @@
+name_prefix = "popup-unique"
+admin_cidr  = "REPLACE_WITH_APPROVED_VPN_SOURCE_CIDR"
+# ssh_public_key_path = "~/.ssh/id_ed25519.pub"
+# app_count    = 2
+# restore_vm   = false
+# offering     = "Small"
+# db_offering  = "Medium"
+# DB/staff credentials are generated in terraform/local.auto.tfvars by scripts/secrets.sh.

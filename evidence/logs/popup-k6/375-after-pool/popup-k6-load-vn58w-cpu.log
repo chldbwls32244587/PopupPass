@@ -1,0 +1,81 @@
+2026-12-11T10:44:14Z
+NAME                        CPU(cores)   MEMORY(bytes)   
+popup-qr-8567c4c69d-2wmtw   2m           47Mi            
+popup-qr-8567c4c69d-9gls5   3m           50Mi            
+error: metrics not available yet
+NAME                               CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+control-plane   177m         8%       1818Mi          47%         
+worker-a      92m          4%       1884Mi          49%         
+worker-b      123m         6%       1321Mi          34%         
+NAME       REFERENCE             TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+popup-qr   Deployment/popup-qr   cpu: 2m/300m   2         2         2          7h1m
+2026-12-11T10:44:24Z
+NAME                        CPU(cores)   MEMORY(bytes)   
+popup-qr-8567c4c69d-2wmtw   3m           47Mi            
+popup-qr-8567c4c69d-9gls5   3m           50Mi            
+error: metrics not available yet
+NAME                               CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+control-plane   224m         11%      1831Mi          47%         
+worker-a      90m          4%       1884Mi          49%         
+worker-b      144m         7%       1315Mi          34%         
+NAME       REFERENCE             TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+popup-qr   Deployment/popup-qr   cpu: 2m/300m   2         2         2          7h1m
+2026-12-11T10:44:35Z
+NAME                        CPU(cores)   MEMORY(bytes)   
+popup-qr-8567c4c69d-2wmtw   3m           47Mi            
+popup-qr-8567c4c69d-9gls5   3m           50Mi            
+error: metrics not available yet
+NAME                               CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+control-plane   224m         11%      1831Mi          47%         
+worker-a      90m          4%       1884Mi          49%         
+worker-b      144m         7%       1315Mi          34%         
+NAME       REFERENCE             TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+popup-qr   Deployment/popup-qr   cpu: 2m/300m   2         2         2          7h1m
+2026-12-11T10:44:45Z
+NAME                        CPU(cores)   MEMORY(bytes)   
+popup-qr-8567c4c69d-2wmtw   172m         51Mi            
+popup-qr-8567c4c69d-9gls5   268m         54Mi            
+NAME                        CPU(cores)   MEMORY(bytes)   
+popup-k6-load-vn58w-29czk   293m         32Mi            
+NAME                               CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+control-plane   195m         9%       1830Mi          47%         
+worker-a      482m         24%      1924Mi          50%         
+worker-b      408m         20%      1325Mi          34%         
+NAME       REFERENCE             TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+popup-qr   Deployment/popup-qr   cpu: 3m/300m   2         2         2          7h1m
+2026-12-11T10:44:55Z
+NAME                        CPU(cores)   MEMORY(bytes)   
+popup-qr-8567c4c69d-2wmtw   193m         54Mi            
+popup-qr-8567c4c69d-9gls5   268m         54Mi            
+NAME                        CPU(cores)   MEMORY(bytes)   
+popup-k6-load-vn58w-29czk   215m         33Mi            
+NAME                               CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+control-plane   194m         9%       1834Mi          48%         
+worker-a      362m         18%      1926Mi          50%         
+worker-b      420m         21%      1320Mi          34%         
+NAME       REFERENCE             TARGETS          MINPODS   MAXPODS   REPLICAS   AGE
+popup-qr   Deployment/popup-qr   cpu: 220m/300m   2         2         2          7h2m
+2026-12-11T10:45:06Z
+NAME                        CPU(cores)   MEMORY(bytes)   
+popup-qr-8567c4c69d-2wmtw   193m         54Mi            
+popup-qr-8567c4c69d-9gls5   268m         54Mi            
+NAME                        CPU(cores)   MEMORY(bytes)   
+popup-k6-load-vn58w-29czk   215m         33Mi            
+NAME                               CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+control-plane   194m         9%       1834Mi          48%         
+worker-a      362m         18%      1926Mi          50%         
+worker-b      420m         21%      1320Mi          34%         
+NAME       REFERENCE             TARGETS          MINPODS   MAXPODS   REPLICAS   AGE
+popup-qr   Deployment/popup-qr   cpu: 230m/300m   2         2         2          7h2m
+2026-12-11T10:45:16Z
+NAME                        CPU(cores)   MEMORY(bytes)   
+popup-qr-8567c4c69d-2wmtw   187m         54Mi            
+popup-qr-8567c4c69d-9gls5   325m         54Mi            
+NAME                        CPU(cores)   MEMORY(bytes)   
+popup-k6-load-vn58w-29czk   198m         33Mi            
+NAME                               CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+control-plane   205m         10%      1830Mi          47%         
+worker-a      358m         17%      1931Mi          50%         
+worker-b      423m         21%      1323Mi          34%         
+NAME       REFERENCE             TARGETS          MINPODS   MAXPODS   REPLICAS   AGE
+popup-qr   Deployment/popup-qr   cpu: 230m/300m   2         2         2          7h2m

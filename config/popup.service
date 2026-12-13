@@ -1,0 +1,17 @@
+[Unit]
+Description=Popup voucher service
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Environment=DEMO_VOUCHERS_ENABLED=1
+User=www-data
+WorkingDirectory=/opt/popup
+EnvironmentFile=/etc/popup.env
+ExecStart=/usr/bin/gunicorn --bind 0.0.0.0:8000 --workers 1 --threads 8 --timeout 15 app:app
+Restart=on-failure
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

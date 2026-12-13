@@ -1,0 +1,41 @@
+time="2026-12-10T19:30:43Z" level=info msg="Stage low started at 2026-12-10T19:30:43.614Z" source=console
+time="2026-12-10T19:31:48Z" level=info msg="Stage middle started at 2026-12-10T19:31:48.614Z" source=console
+time="2026-12-10T19:32:53Z" level=info msg="Stage peak started at 2026-12-10T19:32:53.615Z" source=console
+{
+  "stages": [
+    {
+      "stage": "low",
+      "target_rps": 5,
+      "window_seconds": 60,
+      "requests": 301,
+      "observed_rps": 5.016666666666667,
+      "redeemed": 301,
+      "already_redeemed": 0,
+      "failed_pct": 0,
+      "p95_ms": 36.193138
+    },
+    {
+      "stage": "middle",
+      "target_rps": 15,
+      "window_seconds": 60,
+      "requests": 901,
+      "observed_rps": 15.016666666666667,
+      "redeemed": 901,
+      "already_redeemed": 0,
+      "failed_pct": 0,
+      "p95_ms": 34.797182
+    },
+    {
+      "stage": "peak",
+      "target_rps": 30,
+      "window_seconds": 60,
+      "requests": 1801,
+      "observed_rps": 30.016666666666666,
+      "redeemed": 1801,
+      "already_redeemed": 0,
+      "failed_pct": 0,
+      "p95_ms": 33.853311
+    }
+  ],
+  "dropped_iterations": 0
+}

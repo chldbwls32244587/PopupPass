@@ -1,0 +1,149 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: popup-k6-redeem
+  namespace: default
+data:
+  redeem.js: |
+    import http from 'k6/http';
+    import encoding from 'k6/encoding';
+    import exec from 'k6/execution';
+    import { Counter, Trend } from 'k6/metrics';
+
+    const stageSeconds = 60;
+    const stages = [
+      { name: 'low', rate: 5, start: 0, offset: 0, vus: 5, maxVUs: 15 },
+      { name: 'middle', rate: 15, start: 65, offset: 2000, vus: 10, maxVUs: 25 },
+      { name: 'peak', rate: 30, start: 130, offset: 4000, vus: 20, maxVUs: 40 },
+    ];
+    const stageByName = Object.fromEntries(stages.map((stage) => [stage.name, stage]));
+    const metrics = Object.fromEntries(stages.map((stage) => [stage.name, {
+      requests: new Counter('redeem_requests_' + stage.name),
+      redeemed: new Counter('redeem_success_' + stage.name),
+      reused: new Counter('redeem_reused_' + stage.name),
+      latency: new Trend('redeem_latency_' + stage.name, true),
+    }]));
+
+    export const options = {
+      summaryTrendStats: ['p(95)'],
+      scenarios: Object.fromEntries(stages.map((stage) => [stage.name, {
+        executor: 'constant-arrival-rate',
+        rate: stage.rate,
+        timeUnit: '1s',
+        duration: stageSeconds + 's',
+        startTime: stage.start + 's',
+        preAllocatedVUs: stage.vus,
+        maxVUs: stage.maxVUs,
+        gracefulStop: '5s',
+      }])),
+    };
+
+    const baseURL = 'http://popup-qr.default.svc.cluster.local:8000';
+    const prefix = __ENV.VOUCHER_PREFIX || 'base';
+    const firstCode = Number(__ENV.FIRST_CODE || '1');
+
+    function headers() {
+      return {
+        Authorization: 'Basic ' + encoding.b64encode('staff:' + __ENV.STAFF_PASSWORD),
+        'Content-Type': 'application/json',
+      };
+    }
+
+    export function setup() {
+      if (!__ENV.STAFF_PASSWORD) throw new Error('Missing staff credential');
+      if (!['base', 'peak'].includes(prefix) ||
+          !Number.isInteger(firstCode) || firstCode < 1 || firstCode + 5799 > 20000) {
+        throw new Error('Use a reserved test code range');
+      }
+      if (http.get(baseURL + '/api/summary', { headers: headers(), timeout: '5s' }).status !== 200) {
+        throw new Error('App, database, or staff authentication failed during preflight');
+      }
+    }
+
+    export default function () {
+      const stage = stageByName[exec.scenario.name];
+      const meter = metrics[stage.name];
+      const iteration = exec.scenario.iterationInTest;
+      if (iteration === 0) {
+        console.log('Stage ' + stage.name + ' started at ' + new Date().toISOString());
+      }
+      const code = prefix + '-' + String(firstCode + stage.offset + iteration).padStart(6, '0');
+      const response = http.post(baseURL + '/api/redeem', JSON.stringify({ code }), {
+        headers: headers(),
+        timeout: '4s',
+      });
+      let result;
+      if (response.status === 200) {
+        try {
+          result = response.json('result');
+        } catch {
+          result = undefined;
+        }
+      }
+      meter.requests.add(1);
+      meter.redeemed.add(result === 'redeemed' ? 1 : 0);
+      meter.reused.add(result === 'already_redeemed' ? 1 : 0);
+      meter.latency.add(response.timings.duration);
+    }
+
+    export function handleSummary(data) {
+      const count = (key) => data.metrics[key]?.values.count ?? 0;
+      const rows = stages.map((stage) => {
+        const name = stage.name;
+        const requests = count('redeem_requests_' + name);
+        const successful = count('redeem_success_' + name);
+        return {
+          stage: name,
+          target_rps: stage.rate,
+          window_seconds: stageSeconds,
+          requests,
+          observed_rps: requests / stageSeconds,
+          redeemed: successful,
+          already_redeemed: count('redeem_reused_' + name),
+          failed_pct: requests ? 100 * (requests - successful) / requests : null,
+          p95_ms: data.metrics['redeem_latency_' + name]?.values['p(95)'] ?? null,
+        };
+      });
+      return { stdout: JSON.stringify({ stages: rows, dropped_iterations: count('dropped_iterations') }, null, 2) + '\n' };
+    }
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: popup-k6-baseline
+  namespace: default
+spec:
+  backoffLimit: 0
+  activeDeadlineSeconds: 300
+  template:
+    spec:
+      restartPolicy: Never
+      automountServiceAccountToken: false
+      containers:
+        - name: k6
+          image: grafana/k6:1.0.0
+          args: ["run", "--quiet", "/scripts/redeem.js"]
+          env:
+            - name: STAFF_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: popup-credentials
+                  key: STAFF_PASSWORD
+            - name: VOUCHER_PREFIX
+              value: base
+            - name: FIRST_CODE
+              value: "1"
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              memory: 256Mi
+          volumeMounts:
+            - name: script
+              mountPath: /scripts
+              readOnly: true
+      volumes:
+        - name: script
+          configMap:
+            name: popup-k6-redeem

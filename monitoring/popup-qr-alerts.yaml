@@ -1,0 +1,19 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: popup-qr-alerts
+  namespace: monitoring
+  labels:
+    release: kps
+spec:
+  groups:
+    - name: popup-qr
+      interval: 15s
+      rules:
+        - alert: PopupQRReplicasLow
+          expr: kube_deployment_status_replicas_available{namespace="default",deployment="popup-qr"} < 2
+          for: 30s
+          labels:
+            severity: warning
+          annotations:
+            summary: "팝업 교환 앱의 사용 가능 Pod가 2개 미만입니다."

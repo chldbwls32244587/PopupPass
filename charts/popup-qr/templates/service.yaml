@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: popup-qr
+  labels:
+    app: popup-qr
+spec:
+  type: ClusterIP
+  selector:
+    app: popup-qr
+  ports:
+    - port: 8000
+      protocol: TCP
+      targetPort: 8000

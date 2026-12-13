@@ -1,0 +1,17 @@
+time="2026-12-11T03:45:07Z" level=info msg="Stage step1_rps150 started at 2026-12-11T03:45:07.456Z" source=console
+{
+  "stages": [
+    {
+      "stage": "step1_rps150",
+      "target_rps": 150,
+      "window_seconds": 90,
+      "requests": 13501,
+      "observed_rps": 150.01111111111112,
+      "redeemed": 13501,
+      "already_redeemed": 0,
+      "failed_pct": 0,
+      "p95_ms": 31.884676
+    }
+  ],
+  "dropped_iterations": 0
+}

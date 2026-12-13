@@ -1,0 +1,65 @@
+2026-12-11T03:45:06Z
+NAME                        CPU(cores)   MEMORY(bytes)   
+popup-qr-86cc5674fb-ccz4p   3m           55Mi            
+popup-qr-86cc5674fb-wdw8p   3m           50Mi            
+NAME       REFERENCE             TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+popup-qr   Deployment/popup-qr   cpu: 3m/300m   2         3         2          2m10s
+2026-12-11T03:45:16Z
+NAME                        CPU(cores)   MEMORY(bytes)   
+popup-qr-86cc5674fb-ccz4p   3m           55Mi            
+popup-qr-86cc5674fb-wdw8p   3m           50Mi            
+NAME       REFERENCE             TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+popup-qr   Deployment/popup-qr   cpu: 3m/300m   2         3         2          2m20s
+2026-12-11T03:45:26Z
+NAME                        CPU(cores)   MEMORY(bytes)   
+popup-qr-86cc5674fb-ccz4p   452m         55Mi            
+popup-qr-86cc5674fb-wdw8p   139m         53Mi            
+NAME       REFERENCE             TARGETS          MINPODS   MAXPODS   REPLICAS   AGE
+popup-qr   Deployment/popup-qr   cpu: 295m/300m   2         3         2          2m30s
+2026-12-11T03:45:36Z
+NAME                        CPU(cores)   MEMORY(bytes)   
+popup-qr-86cc5674fb-ccz4p   452m         55Mi            
+popup-qr-86cc5674fb-wdw8p   139m         53Mi            
+NAME       REFERENCE             TARGETS          MINPODS   MAXPODS   REPLICAS   AGE
+popup-qr   Deployment/popup-qr   cpu: 295m/300m   2         3         2          2m41s
+2026-12-11T03:45:47Z
+NAME                        CPU(cores)   MEMORY(bytes)   
+popup-qr-86cc5674fb-ccz4p   472m         55Mi            
+popup-qr-86cc5674fb-wdw8p   281m         54Mi            
+NAME       REFERENCE             TARGETS          MINPODS   MAXPODS   REPLICAS   AGE
+popup-qr   Deployment/popup-qr   cpu: 376m/300m   2         3         2          2m51s
+2026-12-11T03:45:57Z
+NAME                        CPU(cores)   MEMORY(bytes)   
+popup-qr-86cc5674fb-5vppw   98m          47Mi            
+popup-qr-86cc5674fb-ccz4p   392m         55Mi            
+popup-qr-86cc5674fb-wdw8p   290m         54Mi            
+NAME       REFERENCE             TARGETS          MINPODS   MAXPODS   REPLICAS   AGE
+popup-qr   Deployment/popup-qr   cpu: 341m/300m   2         3         3          3m1s
+2026-12-11T03:46:07Z
+NAME                        CPU(cores)   MEMORY(bytes)   
+popup-qr-86cc5674fb-5vppw   98m          47Mi            
+popup-qr-86cc5674fb-ccz4p   392m         55Mi            
+popup-qr-86cc5674fb-wdw8p   290m         54Mi            
+NAME       REFERENCE             TARGETS          MINPODS   MAXPODS   REPLICAS   AGE
+popup-qr   Deployment/popup-qr   cpu: 341m/300m   2         3         3          3m11s
+2026-12-11T03:46:17Z
+NAME                        CPU(cores)   MEMORY(bytes)   
+popup-qr-86cc5674fb-5vppw   74m          47Mi            
+popup-qr-86cc5674fb-ccz4p   464m         55Mi            
+popup-qr-86cc5674fb-wdw8p   287m         54Mi            
+NAME       REFERENCE             TARGETS          MINPODS   MAXPODS   REPLICAS   AGE
+popup-qr   Deployment/popup-qr   cpu: 375m/300m   2         3         3          3m21s
+2026-12-11T03:46:27Z
+NAME                        CPU(cores)   MEMORY(bytes)   
+popup-qr-86cc5674fb-5vppw   2m           47Mi            
+popup-qr-86cc5674fb-ccz4p   395m         55Mi            
+popup-qr-86cc5674fb-wdw8p   299m         54Mi            
+NAME       REFERENCE             TARGETS          MINPODS   MAXPODS   REPLICAS   AGE
+popup-qr   Deployment/popup-qr   cpu: 232m/300m   2         3         3          3m32s
+2026-12-11T03:46:38Z
+NAME                        CPU(cores)   MEMORY(bytes)   
+popup-qr-86cc5674fb-5vppw   2m           47Mi            
+popup-qr-86cc5674fb-ccz4p   395m         55Mi            
+popup-qr-86cc5674fb-wdw8p   299m         54Mi            
+NAME       REFERENCE             TARGETS          MINPODS   MAXPODS   REPLICAS   AGE
+popup-qr   Deployment/popup-qr   cpu: 232m/300m   2         3         3          3m42s

@@ -1,0 +1,22 @@
+{
+  "image": {
+    "repository": "docker.io/choiyujin20130613/popup-qr",
+    "tag": "0.1.4-dbpool-os-patch"
+  },
+  "replicaCount": 2,
+  "resources": {
+    "requests": {
+      "cpu": "100m",
+      "memory": "128Mi"
+    }
+  },
+  "autoscaling": {
+    "enabled": false,
+    "minReplicas": 2,
+    "maxReplicas": 5,
+    "targetCPUUtilizationPercentage": 60
+  },
+  "databaseHost": "",
+  "existingSecret": "popup-credentials",
+  "demoVouchersEnabled": false
+}

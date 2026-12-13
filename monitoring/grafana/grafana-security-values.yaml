@@ -1,0 +1,12 @@
+grafana:
+  service:
+    type: ClusterIP
+  rbac:
+    create: false
+  sidecar:
+    dashboards:
+      searchNamespace: monitoring
+      resource: configmap
+    datasources:
+      searchNamespace: monitoring
+      resource: configmap

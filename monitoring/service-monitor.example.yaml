@@ -1,0 +1,17 @@
+# Reproduction example for a kps Prometheus Operator installation.
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: popup-qr
+  namespace: monitoring
+  labels:
+    release: kps
+spec:
+  namespaceSelector:
+    matchNames: [default]
+  selector:
+    matchLabels:
+      app: popup-qr
+  endpoints:
+    - port: http
+      path: /metrics
